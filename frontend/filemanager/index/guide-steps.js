@@ -56,6 +56,11 @@ const guideSteps = [
         description: "Utiliza esta opción para cerrar la carpeta o finalizar su visualización actual y regresar a la navegación del directorio."
     },
     {
+        target: "#fileupload",
+        title: "Subir archivos",
+        description: "Utiliza este cuadro para subir nuevos archivos a la carpeta, puedes arrastrar directamente desde tu dispositivo hasta esta sección."
+    },
+    {
         target: "#ul_directory",
         title: "Seleccionar un archivo",
         description: "Ahora selecciona un archivo dentro del directorio. Si es posible, elige una imagen de la carpeta img para conocer las acciones disponibles y continuar con el recorrido."
