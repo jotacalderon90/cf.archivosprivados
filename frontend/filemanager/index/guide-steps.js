@@ -57,8 +57,8 @@ const guideSteps = [
     },
     {
         target: "#fileupload",
-        title: "Subir archivos",
-        description: "Utiliza este cuadro para subir nuevos archivos a la carpeta, puedes arrastrar directamente desde tu dispositivo hasta esta sección."
+        title: "Cargar archivos",
+        description: "Utiliza esta sección para incorporar nuevos archivos a la carpeta seleccionada. Puedes hacer clic para elegir archivos desde tu dispositivo o simplemente arrastrarlos y soltarlos directamente en esta área para iniciar la carga."
     },
     {
         target: "#ul_directory",
