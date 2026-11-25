@@ -40,6 +40,7 @@ La lógica de la aplicación se divide en módulos independientes ubicados en `b
 *   **`controller.js`**: Capa de presentación. Recibe los objetos `req` y `res`, extrae parámetros/body, coordina la validación con `validator.js`, llama a la lógica de negocio en `service.js` y retorna la respuesta HTTP final al cliente.
 *   **`validator.js`**: Capa de validación de entrada. Generalmente utiliza librerías de esquemas (como `Zod`) para sanitizar y garantizar la integridad de los datos entrantes (ej. params, queries o bodies).
 *   **`service.js`**: Capa de lógica de negocio o de infraestructura. Ejecuta operaciones pesadas, manipulación de archivos, o interacciones con bases de datos. No debe depender de los objetos de Express (`req`/`res`).
+*   **`repository.js`**: Opcional. Capa de datos. Ejecuta operaciones directas en repositorios y recibe parámetros idealmente de tipo nativo, no estructurados ni objetos complejos, de esa manera diversos motores de db estarán abstraídos de manera eficaz.
 *   **`constants.js`**: Almacena constantes, enumeraciones o configuraciones estáticas exclusivas del módulo.
 
 ## 4. Librerías Base / Padres (`lib/*.js`)
@@ -51,10 +52,19 @@ Por ejemplo:
 *   **`filemanager.js` (Global)**: Expone utilidades transversales (por ejemplo, resolución de rutas base de archivos combinando variables de entorno o de proceso).
 *   **`constants.js` (Global)**: Concentra variables de entorno globales, estados de aplicación, y otras definiciones que todo el backend necesita conocer.
 
+## 5. Librerías de Repositorio (`lib/_repository.js`)
+
+En la raíz del directorio `lib/` (junto a las carpetas de los módulos) puede haber una carpeta llamara _repository la cual debiese contener la siguiente estructura de archivos y carpetas:
+
+*   **`constants.js` **: Concentra variables de entorno globales relacionadas a las acciones en repositorios como por ejm create, read, total, etc.
+*   **`_.js` **: Exporta los distintos objetos, tablas o esquemas definidos en las subcarpetas divididas por motor de bd. Actualmente la única subcarpeta es mongo, pero debiesen haber otras como oracle o un ORM sólido.
+*   **`mongo/objetox.js` **: Exporta los distintos metodos específicos para una colección, objeto, tabla, esquema definido para el motor específico, en este caso mongo. La idea es mantener un standar para futuro integrarse a cualquier motor de BD
+
 ---
 **Resumen de la relación:**
 1. Servidor lee secuencialmente -> `router.0#.js`.
 2. `router.0#.js` extrae metadata (`@route`, `@method`, `@roles`) y enruta hacia -> `lib/[modulo]/controller.js`.
 3. `controller.js` valida entrada con -> `lib/[modulo]/validator.js` (el cual puede heredar de `lib/validator.js`).
 4. `controller.js` pasa el control a -> `lib/[modulo]/service.js` para resolver el requerimiento.
-5. `controller.js` devuelve la respuesta.
+5. `service.js` podría invocar un método de repositorio, resuelve y retorna.
+6. `controller.js` devuelve la respuesta o actúa diferente según respuesta obtenida.
