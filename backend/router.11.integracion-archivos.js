@@ -8,7 +8,7 @@ module.exports = {
    * /api/integration/collection/{id}:
    *   get:
    *     tags:
-   *       - Configuración especial
+   *       - Integración de Sistemas
    *     summary: Servicio para obtener colección de archivos privados desde otro sistema, ejm eciotec
    *     description: Servicio para colección de archivos privados desde otro sistema, ejm eciotec
    *     responses:
@@ -25,10 +25,30 @@ module.exports = {
 
   /**
    * @swagger
+   * /api/integration/exists/{id}:
+   *   get:
+   *     tags:
+   *       - Integración de Sistemas
+   *     summary: Servicio para verificar desde otro sistema si existe un archivo, ejm oauth2 de account
+   *     description: Servicio para verificar desde otro sistema si existe un archivo, ejm oauth2 de account
+   *     responses:
+   *       200:
+   *         description: OK
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   */
+  //@route('/api/integration/exists/:id')
+  //@method(['get'])
+  exists: controlador.exists,
+
+  /**
+   * @swagger
    * /api/integration/download/{id}:
    *   get:
    *     tags:
-   *       - Configuración especial
+   *       - Integración de Sistemas
    *     summary: Servicio para transferir archivo desde otro sistema, ejm eciotec
    *     description: Servicio para para transferir archivo desde otro sistema, ejm eciotec
    *     responses:
@@ -49,7 +69,7 @@ module.exports = {
    * /api/integration/get/{id}:
    *   get:
    *     tags:
-   *       - Configuración especial
+   *       - Integración de Sistemas
    *     summary: Servicio para leer archivo privado desde otro sistema, ejm ecommerce
    *     description: Servicio para leer archivo privado desde otro sistema, ejm ecommerce
    *     responses:
@@ -69,7 +89,7 @@ module.exports = {
    * /api/integration/put/{id}:
    *   put:
    *     tags:
-   *       - Configuración especial
+   *       - Integración de Sistemas
    *     summary: Servicio para agregar contenido al final de un archivo desde otro sistema, ejm sites
    *     description: Servicio para agregar contenido al final de un archivo desde otro sistema, ejm sites
    *     responses:
@@ -89,7 +109,7 @@ module.exports = {
    * /api/integration/upload/{id}:
    *   post:
    *     tags:
-   *       - Configuración especial
+   *       - Integración de Sistemas
    *     summary: Servicio para subir un archivo desde otro sistema, ejm img de database
    *     description: Servicio para subir un archivo desde otro sistema, ejm img de database
    *     responses:

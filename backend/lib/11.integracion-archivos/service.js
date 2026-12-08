@@ -29,6 +29,16 @@ module.exports = {
       throw new Error(constants.error.rest.collection + ' ' + constants.error.servicio);
     }
   },
+  exists: async function(input) {
+    try {
+      const filepath = filemanager.get(input.id, input.host);
+      const exists = fs.existsSync(filepath);
+      return exists;
+    } catch (error) {
+      logger.error(error);
+      throw new Error(constants.error.rest.exists + ' ' + constants.error.servicio);
+    }
+  },
   download: async function (input) {
     try {
       return filemanager.get(input.id, input.host);

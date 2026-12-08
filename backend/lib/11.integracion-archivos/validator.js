@@ -8,6 +8,9 @@ module.exports = {
   collection: z.object({
     id: validator.b64Path,
   }),
+  exists: z.object({
+    id: validator.b64Path,
+  }),
   download: z.object({
     id: validator.b64Path,
   }),

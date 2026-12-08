@@ -66,6 +66,37 @@ module.exports = {
     }
   },
 
+  exists: async function (req, res) {
+    try {
+      validaEjecucion(req.headers);
+
+      const parseResult = validator.exists.safeParse(req.params);
+
+      if (!parseResult.success) {
+        logger.error(constants.error.validacion);
+        logger.error(parseResult);
+        response.APIError(req, res, constants.error.validacion);
+        return;
+      }
+
+      const respuesta = await service.exists({
+        ...parseResult.data,
+        host: req.headers.host,
+      });
+
+      res.json({
+        data: respuesta
+      });
+    } catch (error) {
+      logger.error(error);
+      response.APIError(
+        req,
+        res,
+        constants.error.rest.download + ' ' + constants.error.controlador
+      );
+    }
+  },
+
   download: async function (req, res) {
     try {
       validaEjecucion(req.headers);

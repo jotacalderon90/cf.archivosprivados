@@ -56,6 +56,10 @@
       {
         "name": "Configuración especial",
         "description": "CRUD para configuraciones especiales"
+      },
+      {
+        "name": "Integración de Sistemas",
+        "description": "Servicios de integración para otros sistemas"
       }
     ]
   },
