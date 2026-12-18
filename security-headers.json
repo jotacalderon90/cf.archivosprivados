@@ -32,7 +32,13 @@
       "frameSrc": [
         "'self'"
       ],
-      "workerSrc": ["'self'", "blob:"]
+      "workerSrc": [
+        "'self'", 
+        "blob:"
+      ],
+      "objectSrc": [
+        "'self'"
+      ]
     }
   },
   "strictTransportSecurity": {
