@@ -22,9 +22,9 @@
   },
   "dependencies": {
     "archiver": "8.0.0",
-    "cl.jotacalderon.cf.framework": "1.22.0",
+    "cl.jotacalderon.cf.framework": "1.24.0",
     "express-fileupload": "1.6.0",
-    "markdown-it": "15.0.3",
+    "markdown-it": "15.1.0",
     "unzipper": "0.12.5",
     "zod": "4.6.7"
   },
@@ -37,6 +37,6 @@
     "jest": "30.5.2",
     "lint-staged": "17.7.0",
     "nodemon": "3.1.14",
-    "prettier": "3.10.2"
+    "prettier": "3.10.3"
   }
 }
