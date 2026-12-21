@@ -1,18 +1,18 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
+import unzipper from 'unzipper';
 
-const unzipper = require('unzipper');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import helper from 'cl.jotacalderon.cf.framework/lib/helper.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const helper = require('cl.jotacalderon.cf.framework/lib/helper');
+import filemanager from '../filemanager.js';
 
-const filemanager = require('../filemanager');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   create: async function (input) {
     try {
       await fs.promises.writeFile(

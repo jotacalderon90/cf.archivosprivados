@@ -1,10 +1,10 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import mongodb from 'cl.jotacalderon.cf.framework/lib/mongodb.js';
 
-const mongodb = require('cl.jotacalderon.cf.framework/lib/mongodb');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
 const collectionName = 'archivos_privados_configuracion';
 
@@ -14,7 +14,7 @@ const map = (row) => {
   return row;
 };
 
-module.exports = {
+export default {
   total: async function (query, options) {
     try {
       const total = await mongodb.count(collectionName, query, options);

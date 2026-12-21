@@ -1,10 +1,8 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
+import validator from '../validator.js';
 
-const validator = require('../validator');
-
-module.exports = {
+export default {
   collection: z.object({
     id: validator.b64Path,
   }),

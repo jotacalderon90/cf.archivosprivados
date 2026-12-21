@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/06.file.admin/controller.js';
 
-const controlador = require('./lib/06.file.admin/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/filemanager/file/:id:

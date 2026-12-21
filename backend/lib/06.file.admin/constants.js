@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -12,4 +10,4 @@ _constants.error.rest.upload = 'Error al subir archivo';
 _constants.error.rest.extract = 'Error al extraer archivo zip';
 _constants.error.rest.extract_invalidZip = 'El archivo debe ser .zip';
 
-module.exports = _constants;
+export default _constants;

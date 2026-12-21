@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/11.integracion-archivos/controller.js';
 
-const controlador = require('./lib/11.integracion-archivos/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/integration/collection/{id}:

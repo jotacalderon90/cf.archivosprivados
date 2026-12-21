@@ -1,11 +1,11 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
 const directory = process.cwd() + '/backend/assets/';
 
@@ -28,7 +28,7 @@ const getDirectory = async function (src, dirbase) {
   return directory;
 };
 
-module.exports = {
+export default {
   fulldirectory: async function () {
     try {
       return await getDirectory(directory, '/');

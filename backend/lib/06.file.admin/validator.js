@@ -1,8 +1,6 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
-
-const validator = require('../validator');
+import validator from '../validator.js';
 
 // Nombre de archivo: sin separadores de ruta para evitar path traversal
 const fileName = z
@@ -24,7 +22,7 @@ const fileContentRequired = z
   .string({ required_error: 'El contenido del archivo es requerido' })
   .max(10 * 1024 * 1024, 'El contenido excede el tamaño máximo permitido (10MB)');
 
-module.exports = {
+export default {
   create: z.object({
     id: validator.b64,
     name: fileName,

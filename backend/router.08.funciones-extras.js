@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/08.funciones-extras/controller.js';
 
-const controlador = require('./lib/08.funciones-extras/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/convertitmdhtml:

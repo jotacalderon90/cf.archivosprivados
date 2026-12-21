@@ -1,14 +1,14 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import domain from '../domain.js';
 
-const domain = require('../domain');
+import constants from './constants.js';
+import validator from './validator.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   index: async function (req, res) {
     try {
       res.render('filemanager/index/_', {

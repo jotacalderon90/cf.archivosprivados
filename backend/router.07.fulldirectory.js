@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/07.fulldirectory/controller.js';
 
-const controlador = require('./lib/07.fulldirectory/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/filemanager/folder/full:

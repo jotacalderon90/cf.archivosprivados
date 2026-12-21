@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/09.configuracion-especial/controller.js';
 
-const controlador = require('./lib/09.configuracion-especial/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/admin/configuracion-especial/total:

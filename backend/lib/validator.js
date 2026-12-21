@@ -1,6 +1,4 @@
-'use strict';
-
-const { z } = require('zod');
+import { z } from 'zod';
 
 const decodeId = (val) => {
   const urlEncoded = Buffer.from(val, 'base64').toString('utf8');
@@ -28,7 +26,7 @@ const isValidPath = (val) => {
   }
 };
 
-module.exports = {
+export default {
   b64: z
     .string()
     .trim()

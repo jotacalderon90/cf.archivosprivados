@@ -1,17 +1,17 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+const logger = log(import.meta.filename);
 
 const getHost = function (host) {
   return host.split(':')[0].match(/([^.]+\.[^.]+)$/)[1];
 };
 
-module.exports = {
+export default {
   total: async function (req, res) {
     try {
       const respuesta = await service.total({ host: getHost(req.headers.host) });

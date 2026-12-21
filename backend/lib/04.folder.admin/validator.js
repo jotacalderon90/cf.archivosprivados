@@ -1,15 +1,13 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
-
-const validator = require('../validator');
+import validator from '../validator.js';
 
 // Nombre de carpeta: sin separadores de ruta para evitar path traversal
 const folderName = z
   .string({ required_error: 'El nombre de la carpeta es requerido' })
   .min(1, 'El nombre no puede estar vacío');
 
-module.exports = {
+export default {
   // POST /api/filemanager/folder/:id
   // params: id (base64 del path padre)
   // body:   name (nombre de la nueva carpeta)

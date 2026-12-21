@@ -1,16 +1,16 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import filemanager from '../filemanager.js';
+import AppError from '../error.js';
 
-const filemanager = require('../filemanager');
-const AppError = require('../error');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   collection: async function (input) {
     try {
       const dir = filemanager.get(input.id, input.host);

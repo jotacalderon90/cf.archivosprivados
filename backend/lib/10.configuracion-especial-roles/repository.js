@@ -1,12 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import mongodb from 'cl.jotacalderon.cf.framework/lib/mongodb.js';
 
-const mongodb = require('cl.jotacalderon.cf.framework/lib/mongodb');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   collection: async function (query) {
     try {
       const collection = await mongodb.find('roles', query, { projection: { _id: 1, nombre: 1 } });

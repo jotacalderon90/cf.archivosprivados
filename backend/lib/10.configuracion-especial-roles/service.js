@@ -1,11 +1,11 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
+import repository from './repository.js';
 
-const constants = require('./constants');
-const repository = require('./repository');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   collection: async function (input) {
     try {
       return await repository.collection({ host: input.host });

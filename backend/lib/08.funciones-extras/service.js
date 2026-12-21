@@ -1,10 +1,10 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
 
-const constants = require('./constants');
+import MarkdownIt from 'markdown-it';
 
-const MarkdownIt = require('markdown-it');
+const logger = log(import.meta.filename);
 
 const md = new MarkdownIt({
   html: true,         // Permitir HTML en el markdown
@@ -41,7 +41,7 @@ const csvToJson = function csvToJson(csvString) {
   return result;
 };
 
-module.exports = {
+export default {
   
   convertitmdhtml: async function(input) {
     try{

@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/10.configuracion-especial-roles/controller.js';
 
-const controlador = require('./lib/10.configuracion-especial-roles/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/admin/roles/collection:

@@ -1,8 +1,8 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
-module.exports = function (ip) {
+export default function (ip) {
   try {
     // Eliminar prefijo IPv6 mapped IPv4 (::ffff:)
     const cleanIP = ip.replace(/^::ffff:/, '');

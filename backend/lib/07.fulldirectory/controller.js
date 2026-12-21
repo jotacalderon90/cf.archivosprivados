@@ -1,12 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const service = require('./service');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   fulldirectory: async function (req, res) {
     try {
       const respuesta = await service.fulldirectory(req.headers.host);
