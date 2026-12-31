@@ -14,8 +14,8 @@ const archivosprivados = function() {
   this.service_folder_create = createService('POST', '/api/filemanager/folder');
   this.service_rename_file = createService('PUT', '/api/filemanager/file/:id/rename');
   this.service_rename_folder = createService('PUT', ':path:id');
-  this.service_convertitmdhtml = createService('POST', '/api/convertitmdhtml');
-  this.service_convertitcsvjson = createService('POST', '/api/convertitcsvjson');
+  this.service_convertirmdhtml = createService('POST', '/api/convertirmdhtml');
+  this.service_convertircsvjson = createService('POST', '/api/convertircsvjson');
   this.service_extract = createService('POST', '/api/filemanager/file/:id/extract');
 
   this.archive = null;
@@ -604,7 +604,7 @@ archivosprivados.prototype.extract = async function() {
 archivosprivados.prototype.mdToHtml = async function() {
   try {
     this.parent.loader.active = true;
-    const respuesta = await this.service_convertitmdhtml({}, {
+    const respuesta = await this.service_convertirmdhtml({}, {
       markdown: this.fileContent
     });
     this.parent.loader.active = false;
@@ -626,7 +626,7 @@ archivosprivados.prototype.mdToHtml = async function() {
 archivosprivados.prototype.csvToJson = async function() {
   try {
     this.parent.loader.active = true;
-    const respuesta = await this.service_convertitcsvjson({}, {
+    const respuesta = await this.service_convertircsvjson({}, {
       csv: this.fileContent
     });
     this.parent.loader.active = false;

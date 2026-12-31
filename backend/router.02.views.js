@@ -17,6 +17,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/')
   //@method(['get'])
@@ -39,6 +41,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/admin/configuration')
   //@method(['get'])
@@ -54,6 +58,13 @@ export default {
    *     summary: obtener vista de edición de archivos HTML
    *     description: obtener vista de edición de archivos HTML
    *     x-roles: ['root', 'admin']
+   *     parameters:
+   *       - in: path
+   *         name: filepath
+   *         required: true
+   *         description: Ruta del archivo HTML codificada en base64
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML
@@ -61,6 +72,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/html/:filepath')
   //@method(['get'])

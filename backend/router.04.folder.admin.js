@@ -23,6 +23,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder')
   //@method(['post'])
@@ -31,7 +33,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/folder/:id:
+   * /api/filemanager/folder/{id}:
    *   put:
    *     tags:
    *       - Folder Admin
@@ -57,6 +59,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder/:id')
   //@method(['put'])
@@ -65,7 +69,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/folder/:id:
+   * /api/filemanager/folder/{id}:
    *   delete:
    *     tags:
    *       - Folder Admin
@@ -85,6 +89,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder/:id')
   //@method(['delete'])

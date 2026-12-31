@@ -3,7 +3,7 @@ import controlador from './lib/08.funciones-extras/controller.js';
 export default {
   /**
    * @swagger
-   * /api/convertitmdhtml:
+   * /api/convertirmdhtml:
    *   post:
    *     tags:
    *       - Extras
@@ -23,20 +23,22 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
-  //@route('/api/convertitmdhtml')
+  //@route('/api/convertirmdhtml')
   //@method(['post'])
   //@roles(['root','admin'])
-  convertitmdhtml: controlador.convertitmdhtml,
+  convertirmdhtml: controlador.convertirmdhtml,
 
   /**
    * @swagger
-   * /api/convertitcsvjson:
+   * /api/convertircsvjson:
    *   post:
    *     tags:
    *       - Extras
-   *     summary: convertur csv a json
-   *     description: convertur csv a json
+   *     summary: convertir csv a json
+   *     description: convertir csv a json
    *     x-roles: ['root','admin']
    *     requestBody:
    *       required: true
@@ -51,9 +53,11 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
-  //@route('/api/convertitcsvjson')
+  //@route('/api/convertircsvjson')
   //@method(['post'])
   //@roles(['root','admin'])
-  convertitcsvjson: controlador.convertitcsvjson,
+  convertircsvjson: controlador.convertircsvjson,
 };

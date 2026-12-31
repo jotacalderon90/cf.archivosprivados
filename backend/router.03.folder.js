@@ -3,7 +3,7 @@ import controlador from './lib/03.folder/controller.js';
 export default {
   /**
    * @swagger
-   * /api/filemanager/folder/:id/total:
+   * /api/filemanager/folder/{id}/total:
    *   get:
    *     tags:
    *       - Folder
@@ -23,20 +23,22 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder/:id/total')
-  //@method(['get']
-  //@roles(['root','admin','archivosprivados']))
+  //@method(['get'])
+  //@roles(['root','admin','archivosprivados'])
   total: controlador.total,
 
   /**
    * @swagger
-   * /api/filemanager/folder/:id/collection:
+   * /api/filemanager/folder/{id}/collection:
    *   get:
    *     tags:
    *       - Folder
-   *     summary: colecction de carpetas
-   *     description: colecction de carpetas
+   *     summary: colección de carpetas
+   *     description: colección de carpetas
    *     x-roles: ['root','admin','archivosprivados']
    *     parameters:
    *       - in: path
@@ -51,6 +53,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder/:id/collection')
   //@method(['get'])
@@ -59,7 +63,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/folder/:id/download:
+   * /api/filemanager/folder/{id}/download:
    *   get:
    *     tags:
    *       - Folder
@@ -80,6 +84,8 @@ export default {
    *             schema:
    *               type: string
    *               format: binary
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/folder/:id/download')
   //@method(['get'])

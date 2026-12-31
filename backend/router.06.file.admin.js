@@ -3,7 +3,7 @@ import controlador from './lib/06.file.admin/controller.js';
 export default {
   /**
    * @swagger
-   * /api/filemanager/file/:id:
+   * /api/filemanager/file/{id}:
    *   post:
    *     tags:
    *       - File Admin
@@ -29,6 +29,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id')
   //@method(['post'])
@@ -37,7 +39,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/file/:id:
+   * /api/filemanager/file/{id}:
    *   put:
    *     tags:
    *       - File Admin
@@ -63,6 +65,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id')
   //@method(['put'])
@@ -71,7 +75,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/file/:id:
+   * /api/filemanager/file/{id}:
    *   delete:
    *     tags:
    *       - File Admin
@@ -91,6 +95,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id')
   //@method(['delete'])
@@ -99,7 +105,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/file/:id/rename:
+   * /api/filemanager/file/{id}/rename:
    *   put:
    *     tags:
    *       - File Admin
@@ -125,6 +131,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id/rename')
   //@method(['put'])
@@ -133,7 +141,7 @@ export default {
 
   /**
    * @swagger
-   * /api/filemanager/file/:id/uploader:
+   * /api/filemanager/file/{id}/uploader:
    *   post:
    *     tags:
    *       - File Admin
@@ -159,6 +167,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id/uploader')
   //@method(['post'])
@@ -193,6 +203,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/filemanager/file/:id/extract')
   //@method(['post'])

@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial/total')
   //@method(['get'])
@@ -39,6 +41,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial/collection')
   //@method(['get'])
@@ -47,13 +51,20 @@ export default {
 
   /**
    * @swagger
-   * /api/admin/configuracion-especial/:id:
+   * /api/admin/configuracion-especial/{id}:
    *   get:
    *     tags:
    *       - Configuración especial
    *     summary: obtener una configuración especial
    *     description: obtener una configuración especial
    *     x-roles: ['root','admin']
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         description: Identificador de la configuración especial
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -61,6 +72,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial/:id')
   //@method(['get'])
@@ -89,6 +102,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial')
   //@method(['post'])
@@ -97,7 +112,7 @@ export default {
 
   /**
    * @swagger
-   * /api/admin/configuracion-especial/:id:
+   * /api/admin/configuracion-especial/{id}:
    *   put:
    *     tags:
    *       - Configuración especial
@@ -123,6 +138,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial/:id')
   //@method(['put'])
@@ -131,7 +148,7 @@ export default {
 
   /**
    * @swagger
-   * /api/admin/configuracion-especial/:id:
+   * /api/admin/configuracion-especial/{id}:
    *   delete:
    *     tags:
    *       - Configuración especial
@@ -151,6 +168,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/configuracion-especial/:id')
   //@method(['delete'])

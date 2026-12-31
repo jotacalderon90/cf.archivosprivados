@@ -8,47 +8,49 @@ import service from './service.js';
 const logger = log(import.meta.filename);
 
 export default {
-  
-  convertitmdhtml: async function(req, res) {
-    try{
-      
-      const parseResult = validator.convertitmdhtml.safeParse(req.body);
-      
+  convertirmdhtml: async function (req, res) {
+    try {
+      const parseResult = validator.convertirmdhtml.safeParse(req.body);
+
       if (!parseResult.success) {
         logger.error(parseResult);
         response.APIError(req, res, constants.error.validacion);
         return;
       }
-      
-      const respuesta = await service.convertitmdhtml(parseResult.data);
-      
-      res.send({data: respuesta});
-      
-		}catch(error){
-			logger.error(error);
-			response.APIError(req, res, constants.error.rest.convertitmdhtml + ' ' + constants.error.controlador);
-		}
+
+      const respuesta = await service.convertirmdhtml(parseResult.data);
+
+      res.send({ data: respuesta });
+    } catch (error) {
+      logger.error(error);
+      response.APIError(
+        req,
+        res,
+        constants.error.rest.convertirmdhtml + ' ' + constants.error.controlador
+      );
+    }
   },
-  
-  convertitcsvjson: async function(req, res) {
-    try{
-      
-      const parseResult = validator.convertitcsvjson.safeParse(req.body);
-      
+
+  convertircsvjson: async function (req, res) {
+    try {
+      const parseResult = validator.convertircsvjson.safeParse(req.body);
+
       if (!parseResult.success) {
         logger.error(parseResult);
         response.APIError(req, res, constants.error.validacion);
         return;
       }
-      
-      const respuesta = await service.convertitcsvjson(parseResult.data);
-      
-      res.send({data: respuesta});
-      
-		}catch(error){
-			logger.error(error);
-			response.APIError(req, res, constants.error.rest.convertitcsvjson + ' ' + constants.error.controlador);
-		}
-  }
-  
-}
+
+      const respuesta = await service.convertircsvjson(parseResult.data);
+
+      res.send({ data: respuesta });
+    } catch (error) {
+      logger.error(error);
+      response.APIError(
+        req,
+        res,
+        constants.error.rest.convertircsvjson + ' ' + constants.error.controlador
+      );
+    }
+  },
+};
